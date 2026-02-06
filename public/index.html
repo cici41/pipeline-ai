@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipeline AI - Create your AI Responsible Agent</title>
+    <link rel="icon" type="image/png" href="pipeline-logo.png">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="logged-out">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-overlay">
+      <!-- Split Layout Structure -->
+      <div class="login-left">
+        <div class="brand-container">
+          <img src="pipeline-logo.png" alt="Pipeline AI" class="brand-logo">
+          <h2 class="brand-title">Pipeline AI</h2>
+          <!-- <p class="brand-subtitle">Create your AI Responsible Agent with Pipeline</p> -->
+        </div>
+      </div>
+      
+      <div class="login-right">
+        <div class="login-box">
+            <div class="login-header-mobile">
+                <h2 id="loginTitle">Welcome Back</h2>
+                <p id="loginSubtitle">Please login to your account</p>
+            </div>
+
+            <div class="login-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                type="text"
+                id="loginUser"
+                class="form-control"
+                placeholder="admin"
+                />
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                type="password"
+                id="loginPass"
+                class="form-control"
+                placeholder="••••••••"
+                />
+            </div>
+
+            <button
+                id="authBtn"
+                class="btn-primary"
+                style="width: 100%; margin-top: 10px"
+                onclick="window.handleAuth()"
+            >
+                Login
+            </button>
+
+            <p
+                id="loginError"
+                style="
+                color: var(--danger-red);
+                margin-top: 15px;
+                font-size: 0.9rem;
+                display: none;
+                text-align: center;
+                "
+            ></p>
+
+            <div
+                style="
+                margin-top: 20px;
+                font-size: 0.9rem;
+                color: var(--text-secondary);
+                "
+            >
+                <span id="toggleText">Don't have an account?</span>
+                <a
+                href="javascript:void(0)"
+                id="toggleAuthMode"
+                onclick="window.toggleAuthMode()"
+                style="
+                    color: var(--primary-blue);
+                    text-decoration: none;
+                    font-weight: bold;
+                    margin-left: 5px;
+                "
+                >Sign Up</a
+                >
+            </div>
+            </div>
+
+            <div class="login-footer">
+                <p style="font-size: 0.65rem; opacity: 0.7;">&copy; 2026 Pipeline AI</p>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+<div id="dashboardApp">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <img src="pipeline-logo.png" alt="Logo" style="height: 60px; margin-right: 0px;">
+          <span class="logo-text">Pipeline AI</span>
+        </div>
+        <nav class="nav">
+          <select id="languageSelect" class="nav-btn" onchange="changeLanguage(this.value)" style="min-width: 100px; -webkit-appearance: none; appearance: none; text-align: center; cursor: pointer;">
+              <option value="en">English</option>
+              <option value="id">Indonesia</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+          </select>
+          <button class="btn-primary" onclick="showCreateAgentModal()">
+            + Create Agent
+          </button>
+          <button
+            class="btn-icon"
+            id="notifBtn"
+            title="Notifications"
+            onclick="toggleNotifications()"
+          >
+            🔔
+            <span class="notif-badge" id="notifBadge">0</span>
+          </button>
+
+          <!-- Notif Dropdown -->
+          <div id="notifDropdown" class="notif-dropdown">
+            <div class="notif-header">
+              <h3>ALERTS & ACTIVITIES</h3>
+              <span
+                id="notifCountText"
+                style="font-size: 0.65rem; color: var(--primary-blue)"
+                >0 New</span
+              >
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="notif-empty">No new notifications</div>
+            </div>
+          </div>
+            <button class="btn-icon" id="headerProfileBtn" title="Profile" onclick="document.getElementById('profileDropdown').classList.toggle('active')">
+              <img src="" id="userAvatarImg" class="profile-img-header" alt="Avatar">
+              <span class="profile-placeholder">👤</span>
+            </button>
+            <div id="profileDropdown" class="notif-dropdown" style="top: 45px; right: 0; width: 120px; padding: 2px 0;">
+                <div class="notif-header" style="justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 4px 8px; margin-bottom: 2px;">
+                    <span id="displayUsername" style="font-size: 0.7rem; font-weight: 500; color: var(--text-secondary); text-transform: lowercase; letter-spacing: 0.2px;">admin</span>
+                </div>
+                <div class="notif-list">
+                    <div style="padding: 8px 0; text-align: center; cursor: pointer; font-size: 0.65rem; color: var(--text-secondary); transition: all 0.2s;" 
+                         onmouseover="this.style.color='var(--text-primary)'; this.style.background='rgba(255,255,255,0.02)'" 
+                         onmouseout="this.style.color='var(--text-secondary)'; this.style.background='transparent'"
+                         onclick="window.showProfileModal(); document.getElementById('profileDropdown').classList.remove('active');">
+                        Settings
+                    </div>
+                    <div style="padding: 8px 0; text-align: center; cursor: pointer; font-size: 0.65rem; color: var(--danger-red); opacity: 0.9; transition: all 0.2s;" 
+                         onmouseover="this.style.opacity='1'; this.style.background='rgba(255, 59, 92, 0.05)'" 
+                         onmouseout="this.style.opacity='0.9'; this.style.background='transparent'"
+                         onclick="window.handleLogout()">
+                        Logout
+                    </div>
+                </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="section-title">ENTERPRISE AI</div>
+          <button class="sidebar-item" onclick="openFeature('agent-thinking')">
+            <span class="icon">🧠</span>
+            <span data-i18n="thinking_mode">Thinking Mode</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('identity')">
+            <span class="icon">👤</span>
+            <span data-i18n="identity">Identity</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('smart-router')">
+            <span class="icon">🎯</span>
+            <span data-i18n="smart_router">Smart Router</span>
+          </button>
+          <button
+            class="sidebar-item"
+            onclick="openFeature('job-specification')"
+          >
+            <span class="icon">📋</span>
+            <span data-i18n="job_spec">Job Spec</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('first-message')">
+            <span class="icon">💬</span>
+            <span data-i18n="first_message">First Message</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">KNOWLEDGE & RAG</div>
+          <button
+            class="sidebar-item badge-new"
+            onclick="openFeature('knowledge-base')"
+          >
+            <span class="icon">📖</span>
+            <span data-i18n="knowledge_base">Knowledge Base</span>
+            <span class="badge">New</span>
+          </button>
+          <button
+            class="sidebar-item"
+            onclick="openFeature('verified-grounding')"
+          >
+            <span class="icon">✅</span>
+            <span data-i18n="grounding">Grounding</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('source-citation')">
+            <span class="icon">📑</span>
+            <span data-i18n="citations">Citations</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">GOVERNANCE</div>
+          <button
+            class="sidebar-item"
+            onclick="openFeature('global-guardrails')"
+          >
+            <span class="icon">🌍</span>
+            <span data-i18n="guardrails">Guardrails</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('risk-scoring')">
+            <span class="icon">⚠️</span>
+            <span data-i18n="risk_scoring">Risk Scoring</span>
+          </button>
+          <button
+            class="sidebar-item badge-info"
+            onclick="openFeature('human-loop')"
+          >
+            <span class="icon">👨‍💼</span>
+            <span data-i18n="human_loop">Human Loop</span>
+            <span class="badge info">1</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('explainability')">
+            <span class="icon">🔍</span>
+            <span data-i18n="explainability">Explainability</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">OPERATIONS</div>
+          <button class="sidebar-item" onclick="openFeature('custom-tool')">
+            <span class="icon">🛠️</span>
+            <span data-i18n="custom_tools">Custom Tools</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('monitoring')">
+            <span class="icon">📡</span>
+            <span data-i18n="monitoring">Monitoring</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('live-chats')">
+            <span class="icon">💬</span>
+            <span data-i18n="live_chats">Live Chats</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('auto-labeling')">
+            <span class="icon">🏷️</span>
+            <span data-i18n="auto_labeling">Auto Labeling</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('csat-metrics')">
+            <span class="icon">⭐</span>
+            <span data-i18n="csat">CSAT</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">DASHBOARD</div>
+          <button
+            class="sidebar-item"
+            onclick="openFeature('management-console')"
+          >
+            <span class="icon">🎛️</span>
+            <span data-i18n="ai_agents">AI Agents</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('monitoring-room')">
+            <span class="icon">📺</span>
+            <span data-i18n="analytics">Analytics</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('approval-queue')">
+            <span class="icon">✅</span>
+            <span data-i18n="approval_queue">Approval Queue</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">INTEGRATION</div>
+          <button
+            class="sidebar-item"
+            onclick="openFeature('widget-appearance')"
+          >
+            <span class="icon">🎨</span>
+            <span data-i18n="widget">Widget</span>
+          </button>
+          <button class="sidebar-item" onclick="openFeature('social-media')">
+            <span class="icon">📱</span>
+            <span data-i18n="embed_integration">Embed Website Integration</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="content-header">
+          <h1 class="content-title">
+            <span class="icon-large">⚙️</span>
+            Agent Configuration
+          </h1>
+          <p class="content-subtitle">
+            Configure conversational flow, instructions, dan guardrails
+          </p>
+          <div class="action-buttons">
+            <button class="btn-preview" onclick="toggleChat()">Preview</button>
+            <button
+              class="btn-save"
+              onclick="
+                showNotification(
+                  'Agent configuration successfully saved and synchronized!',
+                  'success',
+                );
+                if (window.applyLiveConfig) applyLiveConfig();
+              "
+            >
+              Save
+            </button>
+            <button
+              class="btn-restore"
+              onclick="showHiddenCollections()"
+              title="Restore hidden collections"
+            >
+              <span>↻</span> Restore Hidden
+            </button>
+          </div>
+        </div>
+
+        <!-- Feature Collections -->
+        <div class="features-container">
+          <!-- Enterprise AI Features -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">🏢</span>
+                ENTERPRISE AI FEATURES
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('enterprise')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="enterprise">
+              <div class="feature-card" onclick="openFeature('agent-thinking')">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Agent Thinking Mode</h3>
+                  <p class="feature-desc">
+                    Tampilkan proses yang Thinking untuk agen Thinking untuk
+                    transparansi. Low Thinking mode inspects capabilities.
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('identity')">
+                <div class="feature-icon">👤</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Identity & Style</h3>
+                  <p class="feature-desc">
+                    Kustomisasi kepribadian dan gaya bahasa agen (formal,
+                    santai, dan lainnya)
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('smart-router')">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Smart Router</h3>
+                  <p class="feature-desc">
+                    Pengarahan otomatis percakapan ke "sub agen" atau department
+                    yang sesuai (HR, Legal, IT)
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div
+                class="feature-card"
+                onclick="openFeature('job-specification')"
+              >
+                <div class="feature-icon">📋</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Job Specification</h3>
+                  <p class="feature-desc">
+                    Tetapkan deskripsi pekerjaan atau role agen lebih pada focus
+                    tertentu
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('first-message')">
+                <div class="feature-icon">💬</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">First Message Setting</h3>
+                  <p class="feature-desc">
+                    Pesan pembuka otomatis salam (greeting) yang dieksekusi
+                    untuk memulai percakapan
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Knowledge & Rag Management -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">📚</span>
+                KNOWLEDGE & RAG MANAGEMENT
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('knowledge')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="knowledge">
+              <div class="feature-card" onclick="openFeature('knowledge-base')">
+                <div class="feature-icon">📖</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Knowledge Base Upload</h3>
+                  <p class="feature-desc">
+                    Unggah menggunakan dokumen internal (PDF, Docs, TXT) sebagai
+                    sumber referensi utama AI
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div
+                class="feature-card"
+                onclick="openFeature('verified-grounding')"
+              >
+                <div class="feature-icon">✅</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Verified Grounding</h3>
+                  <p class="feature-desc">
+                    AI diwajibkan mendasarkan jawaban hanya dari dengan data
+                    untuk menjadi faktualitas
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div
+                class="feature-card"
+                onclick="openFeature('source-citation')"
+              >
+                <div class="feature-icon">📑</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Source Citation</h3>
+                  <p class="feature-desc">
+                    Memunculkan kutipan satu referensi dokumen saat akhir (untuk
+                    akuntabilitas yang transparan)
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Governance & Compliance -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">🛡️</span>
+                GOVERNANCE & COMPLIANCE (GRC)
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('governance')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="governance">
+              <div
+                class="feature-card"
+                onclick="openFeature('global-guardrails')"
+              >
+                <div class="feature-icon">🌍</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Global Guardrails</h3>
+                  <p class="feature-desc">
+                    Filter menyeluruh otomatis untuk membatasi konten SARA,
+                    kasar, atau rahasia perusahaan anomali
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('risk-scoring')">
+                <div class="feature-icon">⚠️</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Risk & Confidence Scoring</h3>
+                  <p class="feature-desc">
+                    Pemberian nilai (skor) risiko kepada jawaban yang perlu
+                    tindakan yang dilakukan
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('human-loop')">
+                <div class="feature-icon">👨‍💼</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">
+                    Human-in-the-Loop (Approval System)
+                  </h3>
+                  <p class="feature-desc">
+                    Jawaban berisiko tinggi atau "abstrak" tidak dikirim
+                    langsung sampai lebih atau disahkan atasan untuk lebih user
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('explainability')">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Explainability Trace</h3>
+                  <p class="feature-desc">
+                    Terkait jejak untuk untuk setiap memberikan transparansi
+                    memproses support log
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions & Operational Tools -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">⚡</span>
+                ACTIONS & OPERATIONAL TOOLS
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('actions')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="actions">
+              <div class="feature-card" onclick="openFeature('auto-labeling')">
+                <div class="feature-icon">🏷️</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Auto Labeling</h3>
+                  <p class="feature-desc">
+                    Kategorisasi chat secara otomatis (contoh: label
+                    "Pertanyaan", "Keluhan", "Info Produk", untuk memudahkan
+                    untuk sumit
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('csat-metrics')">
+                <div class="feature-icon">⭐</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">CSAT & Satisfaction Metrics</h3>
+                  <p class="feature-desc">
+                    Survei kepuasan otomatis (1-rating) 1-5 dan laporan metrik
+                    kepuasan atau kepuasan layanan bagi Admin
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Integration -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">🔗</span>
+                INTEGRATION
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('omnichannel')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="omnichannel">
+              <div
+                class="feature-card"
+                onclick="openFeature('widget-appearance')"
+              >
+                <div class="feature-icon">🎨</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Widget Appearance</h3>
+                  <p class="feature-desc">
+                    Kustomisasi tampilan Chat Widget (Warna, Logo, Posisi) untuk
+                    website Anda
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('social-media')">
+                <div class="feature-icon">📱</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Embed Website Integration</h3>
+                  <p class="feature-desc">
+                    Embed chatbot into your website or use API integration
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard View -->
+          <div class="feature-collection">
+            <div class="collection-header">
+              <h2 class="collection-title">
+                <span class="collection-icon">📊</span>
+                DASHBOARD VIEW (KHUSUS UNTUK ADMIN)
+              </h2>
+              <div class="collection-actions">
+                <button
+                  class="collection-toggle"
+                  onclick="toggleCollection('dashboard')"
+                >
+                  <span class="toggle-icon">▼</span>
+                </button>
+                <button
+                  class="collection-close"
+                  onclick="closeCollection(this)"
+                  title="Hide Collection"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="collection-body" id="dashboard">
+              <div
+                class="feature-card"
+                onclick="openFeature('management-console')"
+              >
+                <div class="feature-icon">🎛️</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Management Console</h3>
+                  <p class="feature-desc">
+                    Tempat upload file dan setting identitas agen
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('monitoring')">
+                <div class="feature-icon">📺</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Monitoring Room</h3>
+                  <p class="feature-desc">
+                    Grafik analisis realtime, atau kepuasan (CSAT), dan
+                    transaksi lebih chat
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+
+              <div class="feature-card" onclick="openFeature('approval-queue')">
+                <div class="feature-icon">✅</div>
+                <div class="feature-content">
+                  <h3 class="feature-title">Approval Queue</h3>
+                  <p class="feature-desc">
+                    Antrian untuk meninjau membutuhkan verifikasi manual
+                  </p>
+                </div>
+                <button class="feature-status active">Active</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="chat-assistant" id="chatAssistant">
+          <div class="chat-header">
+            <div class="chat-avatar">👤</div>
+            <div class="chat-info">
+              <div class="chat-name">AI Assistant</div>
+              <div class="chat-status">Online</div>
+            </div>
+            <button
+              class="chat-close"
+              onclick="toggleChat()"
+              title="Close Chat"
+            >
+              ×
+            </button>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-message assistant">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <p>
+                  Halo! Selamat datang di Pipeline AI. Ada yang
+                  bisa saya bantu hari ini? Saya dapat membantu Anda dengan:
+                </p>
+                <ul>
+                  <li>Konfigurasi fitur AI</li>
+                  <li>Pengaturan knowledge base</li>
+                  <li>Integrasi sistem</li>
+                  <li>Monitoring dan analytics</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Type your message..."
+            />
+            <button onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chat Toggle Button (when chat is closed) -->
+    <button
+      class="chat-toggle-btn"
+      id="chatToggleBtn"
+      onclick="toggleChat()"
+      style="display: none"
+    >
+      <span class="chat-icon">💬</span>
+      <span class="chat-badge">1</span>
+    </button>
+
+    <!-- Feature Modal -->
+    <div class="modal" id="featureModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Feature Configuration</h2>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Dynamic content will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" onclick="saveFeature()">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Agent Modal (Dedicated Popup) -->
+    <div class="modal" id="createAgentModal">
+      <div class="modal-content" style="max-width: 500px">
+        <div class="modal-header">
+          <h2>🤖 Create New Agent</h2>
+          <button class="modal-close" onclick="closeCreateAgentModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div style="margin-bottom: 20px">
+            <label
+              style="
+                display: block;
+                margin-bottom: 8px;
+                color: var(--text-secondary);
+              "
+              >Agent Name:</label
+            >
+            <input
+              type="text"
+              id="modalNewAgentName"
+              style="
+                width: 100%;
+                background: var(--accent-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 12px;
+                color: white;
+              "
+              placeholder="e.g., Customer Support Bot"
+            />
+          </div>
+          <div>
+            <label
+              style="
+                display: block;
+                margin-bottom: 8px;
+                color: var(--text-secondary);
+              "
+              >Role / Description:</label
+            >
+            <textarea
+              id="modalNewAgentDesc"
+              style="
+                width: 100%;
+                background: var(--accent-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 12px;
+                color: white;
+                resize: vertical;
+              "
+              rows="3"
+              placeholder="What is this agent's primary purpose?"
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeCreateAgentModal()">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="window.createAgentFromModal()">
+            Create Agent
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Profile Settings Modal -->
+    <div class="modal" id="userProfileModal">
+      <div class="modal-content" style="max-width: 400px">
+        <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding: 15px 20px;">
+          <h2 style="font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Account Settings</h2>
+          <button class="modal-close" onclick="window.closeProfileModal()">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+            <div class="profile-setup">
+                <div class="avatar-edit-container" style="margin-bottom: 25px;">
+                    <img src="" id="modalUserAvatarPreview" class="avatar-preview-big" alt="Preview" style="border: 1px solid var(--border-color);">
+                    <label for="avatarUploadInput" class="avatar-upload-overlay" title="Update Image" style="background: var(--accent-bg); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.8rem;">
+                        EDIT
+                    </label>
+                    <input type="file" id="avatarUploadInput" style="display: none;" accept="image/*" onchange="window.handleAvatarUpload(event)">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7;">Username</label>
+                    <input type="text" id="editProfileUsername" class="form-control" style="width: 100%; border-radius: 4px; background: rgba(0,0,0,0.2);">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="padding: 15px 20px; border-top: 1px solid var(--border-color);">
+          <button class="btn-secondary" style="font-size: 0.8rem;" onclick="window.closeProfileModal()">Cancel</button>
+          <button class="btn-primary" style="font-size: 0.8rem; padding: 10px 20px;" onclick="window.saveUserProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+</div>
+    <script src="script.js"></script>
+    <div id="google_translate_element" style="display: none;"></div>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: 'en', 
+            includedLanguages: 'en,id,ta', 
+            autoDisplay: false
+          }, 
+          'google_translate_element'
+        );
+      }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>

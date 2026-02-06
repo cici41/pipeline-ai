@@ -1,0 +1,34 @@
+1. Definisi Lembur
+Kerja lembur adalah pekerjaan yang dilakukan atas instruksi atasan yang melebihi waktu kerja standar (8 jam sehari atau 40 jam seminggu). Lembur bersifat insidental, bukan rutinitas yang disengaja karena manajemen waktu yang buruk.
+
+2. Prosedur Pengajuan
+Persetujuan Prioritas: Lembur hanya sah jika mendapatkan persetujuan tertulis dari atasan langsung sebelum pekerjaan dimulai.
+
+Formulir Lembur: Setiap staf wajib mengisi log aktivitas dalam lembur.txt atau sistem internal yang mencakup:
+
+Tanggal dan jam mulai/selesai.
+
+Target output yang spesifik (bukan sekadar "melanjutkan kerja").
+
+3. Kompensasi dan Perhitungan
+Perhitungan upah lembur mengikuti standar regulasi tenaga kerja yang berlaku:
+
+Hari Kerja: 1,5x upah sejam untuk jam pertama, 2x upah sejam untuk jam berikutnya.
+
+Hari Libur: Mengikuti tarif progresif sesuai durasi kerja (maksimal 11 jam).
+
+Uang Makan: Diberikan jika lembur melebihi durasi 3 jam berturut-turut.
+
+4. Batas Maksimum
+Demi menjaga produktivitas dan kesehatan (karena karyawan yang kurang tidur biasanya hanya menghasilkan bug atau drama), batas maksimal lembur ditetapkan:
+
+Maksimal 4 jam dalam satu hari.
+
+Maksimal 18 jam dalam satu minggu.
+
+5. Larangan dan Ketentuan Lain
+Lembur tidak berlaku bagi level manajerial ke atas (kecuali ditentukan lain).
+
+Pekerjaan yang dibawa pulang tanpa instruksi tidak dianggap sebagai lembur resmi.
+
+Penyalahgunaan jam lembur (seperti menonton film atau main game di kantor) akan dikenakan sanksi disipliner.
